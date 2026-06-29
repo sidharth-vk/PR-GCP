@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: #fcf7e8;
+  --color-cream-bg: #f8f6ef;
+  --color-cream-dark: #e3e0d5;
+  --color-black: #000000;
+  --color-charcoal: #2c2c2a;
+  --color-dark: #212121;
+  --color-mid-gray: #b1b1b1;
+  --color-overlay: rgba(0, 0, 0, 0.7);
+
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
+/* ── Layout variables (from ginivini audit) ── */
+:root {
+  --header-height: 6.25rem;
+  --dock-height: 6.25rem;
+  --columns: 4;
+  --gutter: 2rem;
+  --width: 90vw;
+  --offset: calc((100vw - var(--width)) / 2);
+  --height: 100svh;
+}
+
+@media screen and (min-width: 960px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --columns: 12;
+    --gutter: 2.4rem;
+    --width: 94vw;
   }
 }
 
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-cream-bg);
+  scroll-behavior: auto;
+  overflow: hidden;
+  height: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream-bg);
+  color: var(--color-dark);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow: hidden;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-dark);
+  color: var(--color-cream);
+}
+
+/* ── Hero title — 180px at 1200px viewport, scales fluidly ── */
+.hero-title {
+  font-size: clamp(3rem, 15vw, 11.25rem);
+  line-height: 0.8;
+  letter-spacing: normal;
+}
+
+/* ── Character animation system ── */
+.char-mask {
+  clip-path: inset(-20% 0);
+  line-height: inherit;
+  overflow: visible;
+}
+
+.char {
+  will-change: transform;
+}
+
+/* ── Text label hover system ── */
+.text-label {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.text-label__inner {
+  display: inline-block;
+  transition: transform 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform;
+}
+
+.text-label__inner::after {
+  content: attr(data-label);
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.text-label:hover .text-label__inner {
+  transform: translateY(-100%);
+}
+
+/* ── Grain overlay ── */
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.2;
+}
+
+/* ── Scrollbar hidden ── */
+::-webkit-scrollbar {
+  width: 0;
+  display: none;
 }
